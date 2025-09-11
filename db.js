@@ -1,9 +1,6 @@
-// db.js
-// rri-backend/db.js
 const mysql = require('mysql2/promise');
-require('dotenv').config();
 
-const pool = mysql.createPool({
+const db = mysql.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
@@ -11,22 +8,9 @@ const pool = mysql.createPool({
   port: process.env.DB_PORT,
   ssl: {
     rejectUnauthorized: true
-  }
+  },
   waitForConnections: true,
   connectionLimit: 10,
-  queueLimit: 0
 });
 
-// === TES KONEKSI DATABASE ===
-(async () => {
-  try {
-    const connection = await pool.getConnection();
-    console.log('✅ Berhasil terhubung ke database MySQL!');
-    connection.release();
-  } catch (err) {
-    console.error('❌ Gagal terhubung ke database:', err.message);
-  }
-})();
-
-// Mengekspor pool supaya bisa dipakai file lain
-module.exports = pool;
+module.exports = db;
